@@ -1,0 +1,26 @@
+/* Shared finishing touches for the non-Bootstrap project pages. */
+:root{--sleek-forest:#18382d;--sleek-sage:#a9c08f;--sleek-clay:#bd704c}
+html{scroll-behavior:smooth}
+body{letter-spacing:.01em}
+a,button{transition:transform .2s ease,background-color .2s ease,color .2s ease,box-shadow .2s ease}
+a:hover{transform:translateY(-2px)}
+.scratch-header{position:relative;isolation:isolate;box-shadow:inset 0 -90px 120px #0c1e1766}
+.nav-wrap{padding:10px 14px;border:1px solid #ffffff2b;border-radius:999px;background:#10271e66;backdrop-filter:blur(12px)}
+.nav-button,.dark-button{box-shadow:0 8px 20px #10271e33}
+.nav-button:hover,.dark-button:hover{background:#d5e5ba!important;box-shadow:0 12px 24px #10271e55}
+.photo-large,.photo-small{border-radius:8px;overflow:hidden;box-shadow:0 18px 45px #17392a20}
+.photo-grid img{transition:transform .5s ease}.photo-large:hover img,.photo-small:hover img{transform:scale(1.035)}
+.list-card,.media-card{border-radius:14px;box-shadow:0 18px 42px #10271e22}
+.media-card{border:1px solid #ffffff44}.media-card h2{letter-spacing:-.02em}
+.video-wrap,.tableau-wrap{border-radius:9px;overflow:hidden;box-shadow:0 8px 20px #10271e1f}
+.callout{background:linear-gradient(135deg,var(--sleek-clay),#9c583d)}
+.scratch-footer{border-top:1px solid #ffffff12}
+.site-nav{box-shadow:0 8px 28px #10271e20}
+.resume-heading{background:linear-gradient(135deg,#eee9df,#dcd6ca)}
+.resume-sidebar{box-shadow:0 18px 42px #10271e22}
+.resume-item{padding:18px 0;border-bottom:1px solid #d8d0c4}.resume-item:last-child{border-bottom:0}
+.panel,.info-card{box-shadow:0 18px 42px #18382d18}
+.panel:hover,.info-card:hover{transform:translateY(-3px);box-shadow:0 22px 48px #18382d25}
+.slope{box-shadow:0 18px 45px #18382d2b}
+.game-panel{box-shadow:0 18px 45px #18382d2b}
+@media(max-width:760px){.nav-wrap{border-radius:18px}.media-card h2{font-size:2.15rem}}
