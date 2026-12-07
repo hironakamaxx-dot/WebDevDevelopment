@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Powder Run | Maxx Hironaka</title>
+  <link rel="stylesheet" href="css/sleek-pages.css">
+  <style>
+    :root{--forest:#18382d;--sage:#a9c08f;--cream:#f3eee4;--clay:#bd704c;--snow:#fffdf8}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--forest);font:16px/1.5 Arial,sans-serif}.game-nav{max-width:980px;margin:auto;padding:24px;display:flex;justify-content:space-between;gap:20px}.game-nav a{color:var(--forest);font-weight:800;text-decoration:none}.game-wrap{max-width:980px;margin:35px auto 80px;padding:0 24px}.eyebrow{text-transform:uppercase;letter-spacing:.18em;color:var(--clay);font-size:.72rem;font-weight:800}.game-wrap h1{font:clamp(3rem,7vw,6rem)/.9 Georgia,serif;margin:12px 0}.game-wrap>p{max-width:610px}.game-layout{display:grid;grid-template-columns:1fr 280px;gap:24px;margin-top:35px}.slope{position:relative;min-height:500px;overflow:hidden;border-radius:22px;background:linear-gradient(#a8c8d5,#fdfcf6 78%);border:8px solid var(--snow);box-shadow:0 14px 35px #18382d22}.slope:before,.slope:after{content:"";position:absolute;width:180%;height:140px;background:#fff;transform:rotate(-12deg);left:-35%;top:28%;border-radius:50%}.slope:after{top:64%;transform:rotate(8deg);background:#f7f8f5}.game-item{position:absolute;z-index:2;transition:left .12s ease;user-select:none}.skier{bottom:30px;font-size:3rem;filter:drop-shadow(0 4px 3px #18382d44)}.tree{top:-55px;font-size:2.4rem}.tree.animate{animation:fall 3.3s linear forwards}@keyframes fall{to{top:540px}}.score-board{position:relative;z-index:3;display:flex;justify-content:space-between;padding:12px 17px;font-weight:800}.game-panel{background:var(--forest);color:#fff;border-radius:22px;padding:27px}.game-panel h2{font:2rem Georgia,serif;margin-top:0}.game-panel p{color:#dbe6d6}.button{border:0;border-radius:999px;background:var(--sage);color:var(--forest);padding:12px 18px;font-weight:800;cursor:pointer;margin:4px}.button.secondary{background:#ffffff22;color:#fff;border:1px solid #ffffff55}.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.controls .button{font-size:1.25rem}.status{margin-top:20px;color:#dbe6d6;font-size:.9rem}.weather-link{display:inline-block;color:var(--sage);font-weight:800;margin-top:12px}.footer{max-width:980px;margin:auto;padding:24px;color:#5c6b60;display:flex;justify-content:space-between;gap:20px}@media(max-width:760px){.game-layout{grid-template-columns:1fr}.slope{min-height:420px}.footer{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="game-nav"><a href="index.html">&larr; MAXX HIRONAKA</a><a href="scratch.html">Back to ski journal &#8599;</a></header>
+  <main class="game-wrap"><p class="eyebrow">MINI GAME &middot; POWDER RUN</p>
+<h1>Find your line.</h1>
+<p>Guide the skier through the trees. Use the arrow keys, A/D, or the buttons. See how many trees you can avoid in 20 seconds.</p>
+    <div class="game-layout">
+<section class="slope" id="slope"><div class="score-board">
+<span>TIME <b id="time">20</b></span><span>TREES <b id="score">0</b></span>
+</div>
+<div class="game-item skier" id="skier" style="left:48%" aria-label="Skier">&#9975;&#65039;</div></section><aside class="game-panel"><h2>Powder Run</h2>
+<p id="message">Ready when you are. Stay light on your edges.</p>
+<button class="button" id="start">Start run</button><button class="button secondary" id="reset">Reset</button><div class="controls">
+<button class="button" data-move="left" aria-label="Move left">&larr;</button><button class="button" data-move="right" aria-label="Move right">&rarr;</button>
+</div>
+<p class="status" id="status">Avoid the trees to build your score.</p>
+<a class="weather-link" href="https://spotwx.com/" target="_blank" rel="noopener">Check the weather at SpotWx &#8599;</a></aside>
+</div>
+  </main><footer class="footer"><span>Maxx Hironaka / Powder Run</span><a href="app.html">Tour planner &#8599;</a></footer>
+  <script>
+    const slope=document.querySelector('#slope'),skier=document.querySelector('#skier'),timeEl=document.querySelector('#time'),scoreEl=document.querySelector('#score'),message=document.querySelector('#message'),status=document.querySelector('#status');let lane=2,score=0,time=20,running=false,timer,spawn;
+    function move(direction){if(!running)return;lane=Math.max(0,Math.min(4,lane+(direction==='left'?-1:1)));skier.style.left=(lane*20+8)+'%'}
+    function spawnTree(){if(!running)return;const tree=document.createElement('div');tree.className='game-item tree animate';tree.textContent='🌲';tree.setAttribute('aria-label','Tree');tree.style.left=(Math.floor(Math.random()*5)*20+8)+'%';slope.appendChild(tree);let resolved=false;const check=setInterval(()=>{if(!running||!document.body.contains(tree)){clearInterval(check);return}const a=tree.getBoundingClientRect(),b=skier.getBoundingClientRect();if(a.bottom>b.top+10&&a.top<b.bottom-10&&Math.abs(a.left-b.left)<35){resolved=true;score=Math.max(0,score-2);scoreEl.textContent=score;tree.remove();clearInterval(check);status.textContent='Whoa&mdash;tree! Keep looking ahead.'}},100);tree.addEventListener('animationend',()=>{clearInterval(check);if(!resolved&&running){score++;scoreEl.textContent=score;status.textContent='Clean line! '+score+' trees avoided.'}tree.remove()})}
+    function finish(){running=false;clearInterval(timer);clearInterval(spawn);document.querySelectorAll('.tree').forEach(t=>t.remove());message.textContent='Run complete. Nice line.';status.textContent='Final score: '+score+' trees avoided.'}
+    function start(){if(running)return;running=true;score=0;time=20;scoreEl.textContent=score;timeEl.textContent=time;message.textContent='Go! Find the open snow.';spawnTree();spawn=setInterval(spawnTree,900);timer=setInterval(()=>{time--;timeEl.textContent=time;if(time<=0)finish()},1000)}
+    function reset(){running=false;clearInterval(timer);clearInterval(spawn);document.querySelectorAll('.tree').forEach(t=>t.remove());lane=2;score=0;time=20;skier.style.left='48%';scoreEl.textContent=0;timeEl.textContent=20;message.textContent='Ready when you are. Stay light on your edges.';status.textContent='Avoid the trees to build your score.'}
+    document.querySelector('#start').addEventListener('click',start);document.querySelector('#reset').addEventListener('click',reset);document.querySelectorAll('[data-move]').forEach(b=>b.addEventListener('click',()=>move(b.dataset.move)));document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')move('left');if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')move('right');if(e.key==='Enter')start()});
+  </script>
+</body>
+</html>
